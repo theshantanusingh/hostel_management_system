@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Amity Girls Hostel | Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Amity Girls Hostel</h1>
+    <p>Warden: Ritu Bhadoria</p>
+</header>
+
+<nav>
+    <button onclick="showSection('dashboard')">Dashboard</button>
+    <button onclick="showSection('floors')">Floors & Rooms</button>
+    <button onclick="showSection('addData')">Add Data</button>
+</nav>
+
+<main>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="section active">
+        <h2>Hostel Overview</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Total Floors</h3>
+                <p>9</p>
+            </div>
+            <div class="card">
+                <h3>Rooms per Floor</h3>
+                <p>5</p>
+            </div>
+            <div class="card">
+                <h3>Total Rooms</h3>
+                <p>45</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floors -->
+    <section id="floors" class="section">
+        <h2>Floors & Floor In-Charges</h2>
+        <div id="floorContainer"></div>
+    </section>
+
+    <!-- Add Data -->
+    <section id="addData" class="section">
+        <h2>Add / Update Floor In-Charge</h2>
+
+        <form id="dataForm">
+            <label>Floor Number</label>
+            <input type="number" min="1" max="9" required id="floor">
+
+            <label>In-Charge Name</label>
+            <input type="text" required id="name">
+
+            <label>Room Number</label>
+            <input type="text" required id="room">
+
+            <button type="submit">Save Data</button>
+        </form>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Amity Girls Hostel | Hostel Management System</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
