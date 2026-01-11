@@ -1,17 +1,10 @@
-let floorData = JSON.parse(localStorage.getItem("floorData")) || {};
-
-function showSection(id) {
-    document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
-    document.getElementById(id).classList.add("active");
-    if (id === "floors") renderFloors();
-}
-
 function renderFloors() {
     const container = document.getElementById("floorContainer");
     container.innerHTML = "";
 
     for (let i = 1; i <= 9; i++) {
         const data = floorData[i];
+
         const div = document.createElement("div");
         div.className = "floor-card";
 
@@ -25,17 +18,3 @@ function renderFloors() {
         container.appendChild(div);
     }
 }
-
-document.getElementById("dataForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-
-    const floor = document.getElementById("floor").value;
-    const name = document.getElementById("name").value;
-    const room = document.getElementById("room").value;
-
-    floorData[floor] = { name, room };
-    localStorage.setItem("floorData", JSON.stringify(floorData));
-
-    alert("Data Saved Successfully");
-    this.reset();
-});
